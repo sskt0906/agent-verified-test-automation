@@ -11,8 +11,8 @@
 - テスト用: pytest 9.2.0、pytest-html 4.2.0、httpx 0.29.0、playwright 1.66.0
 - Playwright 1.66.1 では対応Chromium（v1260）のダウンロードに失敗したため、
   ローカルに取得済みのChromium（v1259）と一致する1.66.0を固定した。
-  CIでは `playwright install --with-deps chromium` で対応ブラウザを取得する想定であり、
-  CI実実行は未確認である。
+  CIでは `playwright install --with-deps chromium` で対応ブラウザを取得し、
+  2026-12-23の実実行でE2E13件を含む全ジョブの成功を確認した。
 
 ## 2. 実装構成
 
@@ -69,7 +69,7 @@ FastAPI標準のドキュメント画面（/docs、/redoc、/openapi.json）は�
 | SC-02 追跡可能性 | PASS | 対応表＋`check_traceability.py` の機械確認 |
 | SC-03 役割分担の説明 | PASS | 03-test-design.md とREADME |
 | SC-04 ローカル実行記録 | PASS | 本書第3章の実数 |
-| SC-05 CI自動実行 | 要確認 | ワークフロー定義のみ。GitHub公開後に実実行で確認する |
+| SC-05 CI自動実行 | PASS | 2026-12-23に公開リポジトリへpushし、GitHub Actions実実行で単体・API（26秒）とE2E（57秒）の両ジョブ成功を確認 |
 | SC-06 失敗時証跡 | PASS | 初回E2E失敗時のスクリーンショット・トレース保存を実確認 |
 | SC-07 未確認の明記 | PASS | README「未実装・未確認・対象外」 |
 | SC-08 5分説明 | PASS | README「5分説明の構成」。実際の説明は未実施 |
