@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}予約一覧{% endblock %}
+{% block content %}
+<h1>予約一覧</h1>
+<p>対象日: {{ date }}</p>
+{% if error_message %}
+<div role="alert" class="error-summary">
+  <h2>入力内容を確認してください</h2>
+  <p>{{ error_message }}</p>
+  {% if field_errors.get("date") %}<p>{{ field_errors["date"] }}</p>{% endif %}
+</div>
+{% endif %}
+<form method="get" action="/" novalidate>
+  <label for="date">日付</label>
+  <input type="date" id="date" name="date" value="{{ date }}">
+  <button type="submit">表示</button>
+</form>
+<p><a href="/reservations/new">予約を作成</a></p>
+{% if not error_message %}
+  {% if reservations %}
+  <table>
+    <thead>
+      <tr><th>開始時刻</th><th>終了時刻</th><th>会議室名</th><th>予約者名</th><th>状態</th><th>詳細</th></tr>
+    </thead>
+    <tbody>
+      {% for r in reservations %}
+      <tr data-testid="reservation-row-{{ r.id }}">
+        <td>{{ r.start_time }}</td>
+        <td>{{ r.end_time }}</td>
+        <td>{{ r.room_name }}</td>
+        <td>{{ r.booker_name }}</td>
+        <td>{{ status_label[r.status] }}</td>
+        <td><a href="/reservations/{{ r.id }}">詳細</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>この日の予約はありません</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

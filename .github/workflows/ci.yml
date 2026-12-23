@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-api:
+    name: 単体・APIテスト
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 依存関係のインストール
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+      - name: 単体・APIテスト実行
+        run: >-
+          python -m pytest tests/unit tests/api -q
+          --junitxml=test-results/junit-unit-api.xml
+          --html=test-results/report-unit-api.html --self-contained-html
+      - name: 証跡の保存（失敗時）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-api-evidence
+          path: test-results/
+          if-no-files-found: ignore
+
+  e2e:
+    name: E2Eテスト（Playwright / Chromium）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 依存関係のインストール
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+          python -m playwright install --with-deps chromium
+      - name: E2Eテスト実行
+        run: >-
+          python -m pytest tests/e2e -q
+          --junitxml=test-results/junit-e2e.xml
+          --html=test-results/report-e2e.html --self-contained-html
+      - name: 証跡の保存（失敗時）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: test-results/
+          if-no-files-found: ignore

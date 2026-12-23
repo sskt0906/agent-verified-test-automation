@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}予約作成{% endblock %}
+{% block content %}
+<h1>予約作成</h1>
+{% if error_message %}
+<div role="alert" class="error-summary">
+  <h2>入力内容を確認してください</h2>
+  <p>{{ error_message }}</p>
+  <ul>
+    {% for field, reason in field_errors.items() %}
+    <li>{{ reason }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<form method="post" action="/reservations" novalidate>
+  <div>
+    <label for="room_id">会議室（必須）</label>
+    <select id="room_id" name="room_id">
+      <option value="">選択してください</option>
+      {% for room in rooms %}
+      <option value="{{ room.id }}" {% if values.get("room_id")|string == room.id|string %}selected{% endif %}>{{ room.name }}（定員{{ room.capacity }}名）</option>
+      {% endfor %}
+    </select>
+    {% if field_errors.get("room_id") %}<p class="field-error">{{ field_errors["room_id"] }}</p>{% endif %}
+  </div>
+  <div>
+    <label for="date">予約日（必須）</label>
+    <input type="date" id="date" name="date" value="{{ values.get('date', '') }}">
+    {% if field_errors.get("date") %}<p class="field-error">{{ field_errors["date"] }}</p>{% endif %}
+  </div>
+  <div>
+    <label for="start_time">開始時刻（必須）</label>
+    <select id="start_time" name="start_time">
+      <option value="">選択してください</option>
+      {% for t in time_options %}
+      <option value="{{ t }}" {% if values.get("start_time") == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    {% if field_errors.get("start_time") %}<p class="field-error">{{ field_errors["start_time"] }}</p>{% endif %}
+  </div>
+  <div>
+    <label for="end_time">終了時刻（必須）</label>
+    <select id="end_time" name="end_time">
+      <option value="">選択してください</option>
+      {% for t in time_options %}
+      <option value="{{ t }}" {% if values.get("end_time") == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    {% if field_errors.get("end_time") %}<p class="field-error">{{ field_errors["end_time"] }}</p>{% endif %}
+  </div>
+  <div>
+    <label for="booker_name">予約者名（必須）</label>
+    <input type="text" id="booker_name" name="booker_name" value="{{ values.get('booker_name', '') }}">
+    {% if field_errors.get("booker_name") %}<p class="field-error">{{ field_errors["booker_name"] }}</p>{% endif %}
+  </div>
+  <div>
+    <label for="purpose">目的</label>
+    <input type="text" id="purpose" name="purpose" value="{{ values.get('purpose', '') or '' }}">
+    {% if field_errors.get("purpose") %}<p class="field-error">{{ field_errors["purpose"] }}</p>{% endif %}
+  </div>
+  <button type="submit" id="submit-button">予約する</button>
+</form>
+<p><a href="/">予約一覧へ戻る</a></p>
+{% endblock %}

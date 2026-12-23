@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}予約詳細{% endblock %}
+{% block content %}
+<h1>予約詳細</h1>
+{% if error_message %}
+<div role="alert" class="error-summary">
+  <h2>処理できませんでした</h2>
+  <p>{{ error_message }}</p>
+</div>
+{% endif %}
+<dl>
+  <dt>会議室</dt><dd>{{ reservation.room_name }}</dd>
+  <dt>予約日</dt><dd>{{ reservation.date }}</dd>
+  <dt>開始時刻</dt><dd>{{ reservation.start_time }}</dd>
+  <dt>終了時刻</dt><dd>{{ reservation.end_time }}</dd>
+  <dt>予約者名</dt><dd>{{ reservation.booker_name }}</dd>
+  <dt>目的</dt><dd>{{ reservation.purpose if reservation.purpose else "（未入力）" }}</dd>
+  <dt>状態</dt><dd>{{ status_label[reservation.status] }}</dd>
+</dl>
+{% if cancellable %}
+<p>キャンセル対象: {{ reservation.room_name }} {{ reservation.date }} {{ reservation.start_time }}〜{{ reservation.end_time }}</p>
+<form method="post" action="/reservations/{{ reservation.id }}/cancel">
+  <button type="submit">予約をキャンセル</button>
+</form>
+{% endif %}
+<p><a href="/">予約一覧へ戻る</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<div role="alert" class="error-summary">
+  <p>{{ message }}</p>
+</div>
+<p><a href="/">予約一覧へ戻る</a></p>
+<p><a href="javascript:location.reload()">再読み込み</a></p>
+{% endblock %}
